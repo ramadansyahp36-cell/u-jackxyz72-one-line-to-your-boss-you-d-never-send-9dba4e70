@@ -65,6 +65,10 @@ def check(line: str) -> None:
     # One sentence, one beat: exactly one sentence terminator.
     if line.count(".") != 1 or "?" in line or "!" in line:
         raise ValueError("line must be exactly one sentence")
+    # Punchline last: nothing after the sign-off clause but the period,
+    # so the joke never explains itself after it lands.
+    if not low.endswith("even my burnout needs your sign-off."):
+        raise ValueError("punchline must be the final clause")
 
 
 def main(argv) -> int:
